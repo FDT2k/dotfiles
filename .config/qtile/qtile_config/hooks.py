@@ -3,11 +3,29 @@
 import os
 import subprocess
 import json
+import libqtile
 from libqtile import hook
 from libqtile.lazy import lazy
 from libqtile.log_utils import logger
 
 from .workspaces import wsp, get_group_name
+
+
+@hook.subscribe.screen_change
+def screen_change(*_):
+    # Replaces qtile's own reconfigure_screens hook (reconfigure_screens =
+    # False in __init__.py). With no output at all (hibernation, xrandr),
+    # qtile 0.37 keeps a bare Screen() without group: the next
+    # reconfiguration and the state dump of a restart then fail on
+    # screen.group. Drop such screens before reconfiguring.
+    qtile = libqtile.qtile
+    kept = [s for s in qtile.screens if hasattr(s, 'group')]
+    if len(kept) != len(qtile.screens):
+        logger.warning("dropping %d screen(s) without group", len(qtile.screens) - len(kept))
+        if hasattr(qtile, 'current_screen') and qtile.current_screen not in kept:
+            del qtile.current_screen
+        qtile.screens = kept
+    qtile.reconfigure_screens()
 
 
 @hook.subscribe.client_new

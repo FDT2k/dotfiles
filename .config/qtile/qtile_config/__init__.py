@@ -45,6 +45,8 @@ floating_layout = layout.Floating(float_rules=[
 ], border_normal=theme.bg, border_focus=theme.bg_active, border_width=4)
 
 auto_fullscreen = True
+# hooks.screen_change reconfigures the screens, working around a qtile 0.37 bug
+reconfigure_screens = False
 focus_on_window_activation = "smart"
 
 # We choose LG3D to maximize irony: it is a 3D non-reparenting WM written in

@@ -35,7 +35,7 @@ Modular Python package structure:
 | `layouts.py` | Layout definitions (Max, Bsp, TreeTab), widget_defaults |
 | `keybindings.py` | All key and mouse bindings |
 | `screens.py` | Screen and bar configurations (Battery widget added only when `/sys/class/power_supply/BAT*` exists) |
-| `hooks.py` | Qtile hook subscriptions (client_new, startup) |
+| `hooks.py` | Qtile hook subscriptions (client_new, startup, screen_change: replaces qtile's own screen reconfiguration, `reconfigure_screens = False`, to drop the group-less screen qtile 0.37 leaves after an output-less moment — hibernation, xrandr) |
 
 **Dependency order:**
 ```
