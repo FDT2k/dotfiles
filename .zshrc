@@ -137,9 +137,6 @@ source /usr/share/nvm/init-nvm.sh
 alias x-www-browser='/usr/bin/google-chrome-stable'
 
 
-export PATH=$PATH:$HOME/.yarn/bin:$HOME/.cargo/bin:$HOME/bin
-export PATH=$PATH:$HOME/.config/composer/vendor/bin
-export PATH=$PATH:/var/lib/flatpak/exports/bin
 export NODE_OPTIONS=--max_old_space_size=30000
 gu() {
     gittyup "$(realpath "${1:-.}")" &
@@ -154,4 +151,3 @@ source $HOME/.shell/ai-core.sh
 source $HOME/.shell/kda-workspace.sh
 source $HOME/.shell/forest.sh
 source <(fzf --zsh)
-export PATH="$HOME/.local/bin:$PATH"
