@@ -198,7 +198,7 @@ def main_menu():
             run_cmd("nmcli radio wifi on")
         main_menu()
     elif "nmtui" in selected:
-        subprocess.Popen(["terminator", "-e", "nmtui"])
+        subprocess.Popen(["kitty", "nmtui"])
     elif "nm-connection-editor" in selected:
         subprocess.Popen(["nm-connection-editor"])
     elif "Refresh" in selected:

@@ -8,7 +8,7 @@
     {
         "key": "ctrl+alt+t",
         "command": "workbench.action.tasks.runTask",
-        "args": "Open Terminator"
+        "args": "Open Terminal"
     },
     ,
     {

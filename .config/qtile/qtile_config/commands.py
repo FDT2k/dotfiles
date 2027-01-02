@@ -13,7 +13,7 @@ class command:
     lock = os.path.join(os.path.dirname(__file__), '../bin/lock')
     suspend = os.path.join(os.path.dirname(__file__), '../bin/suspend')
     hibernate = os.path.join(os.path.dirname(__file__), '../bin/hibernate')
-    terminal = "terminator -b"
+    terminal = "kitty"
     volume_up = os.path.join(os.path.dirname(__file__), '../bin/raisevolume')
     volume_down = os.path.join(os.path.dirname(__file__), '../bin/lowervolume')
     volume_mute = os.path.join(os.path.dirname(__file__), '../bin/mutevolume')

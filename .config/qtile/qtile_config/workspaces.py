@@ -120,8 +120,8 @@ for workspace, hotkey in workspaces:
 
 # Add ScratchPad
 groups.append(ScratchPad(name='scratchpad', dropdowns=[
-    DropDown('terminal', 'terminator', width=0.9,
-             height=0.9, x=0.05, y=0.05, opacity=0.95, match=Match(wm_class='terminator'), on_focus_lost_hide=False),
+    DropDown('terminal', 'kitty --class scratchpad-terminal', width=0.9,
+             height=0.9, x=0.05, y=0.05, opacity=0.95, match=Match(wm_class='scratchpad-terminal'), on_focus_lost_hide=False),
     DropDown('spotify', 'spotify', width=0.8,
              height=0.8, x=0.1, y=0.1, opacity=0.8, match=Match(wm_class='spotify'), on_focus_lost_hide=False),
     # Flatpak when installed (flatpak run: no need for /var/lib/flatpak/exports/bin in PATH),

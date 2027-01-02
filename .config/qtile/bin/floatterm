@@ -1,3 +1,4 @@
 #!/bin/bash
-
-terminator -r "dialog" -p hold -l floating   -b  -e "$1"
+# Runs "$1" in a floating kitty (class dialog, floated by qtile_config/__init__.py),
+# kept open after the command ends.
+kitty --class dialog --hold sh -c "$1"

@@ -34,8 +34,8 @@ code $FULL_PATH
 #sleep 1
 
 
-# Lancer terminator
-terminator --working-directory $FULL_PATH
+# Lancer kitty
+kitty --directory "$FULL_PATH"
 #sleep 2
 #qtile cmd-obj -o layout -f left
 #qtile cmd-obj -o layout -f grow_right

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Install the Arch packages for rofi, the theme/wallpaper chain (hellwal),
 # the screen lock (i3lock-multimonitor), notifications (dunst), the
-# terminal (terminator), the screen layouts (arandr, xrandr), the Qtile bar
+# terminal (kitty), the screen layouts (arandr, xrandr), the Qtile bar
 # fonts and xpra (Forest, see ~/.shell/forest.sh); the group sddm (never installed by default) also configures SDDM.
 #
 #   install-arch-deps.sh                 # every group
-#   install-arch-deps.sh rofi lock       # only the named groups: rofi, theme, lock, dunst, terminator, screens, fonts, activitywatch, sound, bluetooth, xpra
+#   install-arch-deps.sh rofi lock       # only the named groups: rofi, theme, lock, dunst, terminal, screens, fonts, activitywatch, sound, bluetooth, xpra
 #   install-arch-deps.sh sddm            # SDDM, its config and the fdt2k-dark theme (not in the default groups)
 #
 # Official repositories only (pacman), no AUR: packages already installed are
@@ -29,9 +29,9 @@ THEME_PKGS=(imagemagick libnotify python git make gcc)
 LOCK_PKGS=(i3lock xss-lock imagemagick xorg-xrandr)
 # Notifications: dunst, recolored by bin/theme/colorize-dunst; notify-send
 DUNST_PKGS=(dunst libnotify)
-# Terminal: Qtile's terminal, ScratchPad dropdown and bin/floatterm
-# (profiles and layouts in ~/.config/terminator/config)
-TERMINATOR_PKGS=(terminator)
+# Terminal: Qtile's terminal, ScratchPad dropdown, bin/floatterm, rofi
+# (settings in ~/.config/kitty/kitty.conf, colors from hellwal)
+TERMINAL_PKGS=(kitty)
 # Screen layouts: arandr entry of the screenlayout.d menu; xrandr for the
 # other entries
 SCREENS_PKGS=(arandr xorg-xrandr)
@@ -243,7 +243,7 @@ setup_sddm() {
 }
 
 groups=("$@")
-[ ${#groups[@]} -eq 0 ] && groups=(rofi theme lock dunst terminator screens fonts activitywatch sound bluetooth xpra)
+[ ${#groups[@]} -eq 0 ] && groups=(rofi theme lock dunst terminal screens fonts activitywatch sound bluetooth xpra)
 
 pkgs=()
 want_hellwal=no
@@ -257,7 +257,7 @@ for g in "${groups[@]}"; do
         theme) pkgs+=("${THEME_PKGS[@]}"); want_hellwal=yes ;;
         lock)  pkgs+=("${LOCK_PKGS[@]}") ;;
         dunst) pkgs+=("${DUNST_PKGS[@]}") ;;
-        terminator) pkgs+=("${TERMINATOR_PKGS[@]}") ;;
+        terminal|terminator) pkgs+=("${TERMINAL_PKGS[@]}") ;;
         screens) pkgs+=("${SCREENS_PKGS[@]}") ;;
         fonts) pkgs+=("${FONTS_PKGS[@]}") ;;
         activitywatch) pkgs+=("${ACTIVITYWATCH_PKGS[@]}"); want_activitywatch=yes ;;
@@ -266,7 +266,7 @@ for g in "${groups[@]}"; do
         xpra)  pkgs+=("${XPRA_PKGS[@]}")
                [ "$(uname -n)" = "$XPRA_HOST" ] && pkgs+=("${XPRA_HOST_PKGS[@]}") ;;
         sddm)  pkgs+=("${SDDM_PKGS[@]}"); want_sddm=yes ;;
-        *)     echo "unknown group: $g (rofi, theme, lock, dunst, terminator, screens, fonts, activitywatch, sound, bluetooth, xpra, sddm)" >&2; exit 2 ;;
+        *)     echo "unknown group: $g (rofi, theme, lock, dunst, terminal, screens, fonts, activitywatch, sound, bluetooth, xpra, sddm)" >&2; exit 2 ;;
     esac
 done
 
